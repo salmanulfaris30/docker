@@ -1,0 +1,21 @@
+
+# 1. Base image
+FROM python:3.12.1-slim
+
+# 2. Environment variables
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# 3. Working directory
+WORKDIR /app
+
+# 4. Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 5. Copy application code
+COPY . .
+
+# 6. Run application
+CMD ["python", "app.py"]
+
